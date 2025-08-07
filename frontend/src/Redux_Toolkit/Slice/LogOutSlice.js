@@ -8,7 +8,8 @@ let LogOutSlice=createSlice({
         Loading:false,
         // ShowButton:false
          ShowLoginButton:false,
-         UserRole:null
+         UserRole:null,
+         Success:null
 
     },
 
@@ -27,16 +28,19 @@ let LogOutSlice=createSlice({
             state.ShowButton=false
             state.ShowLoginButton=false
             state.UserRole=null
+            state.Success=true
         })
         .addCase(LogOutThunck.pending,(state)=>{
             state.Loading=true
             state.error=null
             state.ShowButton=true
+             state.Success=false
         })
         .addCase(LogOutThunck.rejected,(state,action)=>{
             state.Loading=false
             state.error=action.payload
             state.ShowButton=true
+            state.Success=false
         })
     }
 })

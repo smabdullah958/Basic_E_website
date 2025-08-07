@@ -14,7 +14,7 @@ let dispatch=useDispatch()
 
     return(
         <div>
-                <button className={`mr-5 border-2 py-2 px-1 rounded-xl border-black text-black transition-all bg-blue-300 hover:bg-blue-400 duration-700  active:bg-blue-100 shadow-lg shadow-black
+                <button className={` border-2 py-2 px-1 rounded-xl border-black text-black transition-all bg-blue-300 hover:bg-blue-400 duration-700  active:bg-blue-100 shadow-lg shadow-black
                  ${ShowLoginButton?"opacity-0 bg-black":"opacity-100"}`}
                 onClick={()=>dispatch(DisplayForm())}
                  disabled={ShowLoginButton}

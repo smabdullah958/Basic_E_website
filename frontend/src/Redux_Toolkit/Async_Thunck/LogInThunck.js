@@ -13,6 +13,7 @@ export let LogInThunck=createAsyncThunk(
             })
         console.log(response.data)
         dispatch(ShowLogInButton() )
+        console.log(response.data.UserRole)
         return {message:response.data,
             UserRole:response.data.UserRole
         }

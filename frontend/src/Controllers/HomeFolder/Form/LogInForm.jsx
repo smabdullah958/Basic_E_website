@@ -6,6 +6,8 @@ import { resetLogin } from "../../../Redux_Toolkit/Slice/LogInSlice";
 import { Link, useNavigate,  } from "react-router-dom";
 import { LogInThunck } from "../../../Redux_Toolkit/Async_Thunck/LogInThunck";
 
+import { verifyLogIn } from "../../../Redux_Toolkit/Async_Thunck/CheckLoginThunck";
+
 function LoginForm() {
 //here the LogInSlice is come froma  store bro
   let {
@@ -43,12 +45,23 @@ let handlchange=()=>{
   dispatch(HideForm())
 
   dispatch(resetLogin())
-navigate("/")    
+  
+dispatch(verifyLogIn())
+  
 console.log(UserRole)
   
  }, 2000);
    }
- },[dispatch,Success,navigate])
+ },[dispatch,Success])
+
+  // useEffect(()=>{
+  //  if(UserRole==="Admin"){
+  //    navigate("/")
+  //  }
+  //  if(UserRole==="User"){
+  //  navigate("/")
+  //  }
+  // },[UserRole,navigate])
 
  let disableForm=()=>{
 dispatch(HideForm());
@@ -56,7 +69,7 @@ dispatch(resetLogin())
  }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40 backdrop-blur-sm">
+    <div className="fixed inset -0 z-50 flex items-center justify-center bg-black bg-opacity-40 backdrop-blur-sm">
       <div className="bg-white p-6 rounded-2xl shadow-2xl w-[90%] max-w-md animate-fade-in">
         <button onClick={disableForm} className="text-blue-500 hover:text-blue-600">X</button>
         

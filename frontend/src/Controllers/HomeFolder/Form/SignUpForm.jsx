@@ -10,6 +10,7 @@ import * as yup from "yup"
 import {useEffect } from "react";
 import { useNavigate } from "react-router";
 import { HideForm,reset } from "../../../Redux_Toolkit/Slice/ButtonAndSignUpSlices";
+import { verifyLogIn } from "../../../Redux_Toolkit/Async_Thunck/CheckLoginThunck";
 
 let Validations=yup.object({
     Name:yup.string().required("Name is required"),
@@ -57,7 +58,8 @@ useEffect(()=>{
       
    dispatch(HideForm()) 
   
-   dispatch(reset())   
+   dispatch(reset())
+   dispatch(verifyLogIn())   
    navigate("/")
 console.log(UserRole)
 

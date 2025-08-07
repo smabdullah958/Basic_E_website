@@ -1,3 +1,4 @@
+let path=require("path")
 require("dotenv").config()
 let cors=require("cors")
 require("dotenv").config()
@@ -10,6 +11,9 @@ App.use(cors({
 }));
 App.use(express.json())
 let Controller=require("./Controllers/Controllers");
+
+App.use("/PostImages", express.static(path.join(__dirname, "PostImages")));
+
 
 App.use("/Controller",Controller)
 

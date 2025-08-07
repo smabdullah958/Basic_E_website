@@ -40,7 +40,9 @@ let SignUpAuth=async(req,res)=>{
     })
 
     //create JWT token
-    let token=jwt.sign({Email },process.env.Password,{
+    let token=jwt.sign({Email,
+        UserRole:Role
+     },process.env.Password,{
         expiresIn:"7d"
     }  )
 console.log(token)

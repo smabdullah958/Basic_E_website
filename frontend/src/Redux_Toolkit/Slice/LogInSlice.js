@@ -17,7 +17,6 @@ reducers:{
          state.Loading=false
          state.error=null
          state.Message=false
-         state.UserRole=null
         
      }
 },

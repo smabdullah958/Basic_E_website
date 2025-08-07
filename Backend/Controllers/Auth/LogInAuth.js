@@ -21,7 +21,9 @@ let LogInAuth=async(req,res)=>{
         return res.status(402).json({message:"Password is incorrect"})
     }
 //geneate token
-let token=jwt.sign({Email},process.env.Password,{
+let token=jwt.sign({Email,
+    UserRole:ExistUser.Role
+},process.env.Password,{
     expiresIn:"7d"
 })    
 
@@ -42,8 +44,9 @@ res.cookie("token",token,{
 //   sameSite: "None",
 //   maxAge: 7 * 24 * 60 * 60 * 1000,
 // });ss
-
-    return res.status(200).json({message:"Login SuccessFully",token,UserRole:ExistUser.Role})
+console.log(ExistUser.Role)
+    return res.status(200).json({message:"Login SuccessFully",token,
+        UserRole:ExistUser.Role})
     }
     catch(error){
         console.log('error ina  loginAuth',LogInAuth)

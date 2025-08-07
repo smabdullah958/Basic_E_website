@@ -28,5 +28,5 @@ let Schema=new mongoose.Schema({
     }
 })
 let model= mongoose.model("UserCollection",Schema);
-console.log("server si runnding ")
+console.log("server si runnding ",)
 module.exports=model

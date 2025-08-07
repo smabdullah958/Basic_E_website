@@ -13,7 +13,10 @@ let CheckLogin=async(req,res)=>{
         console.log(process.env.Password)
         let decode=jwt.verify(token,process.env.Password)
         console.log("decode successfully",decode);
-        return res.status(200).json({message:"user is Login",Login:true})
+        console.log(decode.UserRole)
+        return res.status(200).json({message:"user is Login",Login:true,
+            UserRole:decode.UserRole
+        })
     }
     catch(error){
         console.log("internal server error ina  verifyLogin file",error)

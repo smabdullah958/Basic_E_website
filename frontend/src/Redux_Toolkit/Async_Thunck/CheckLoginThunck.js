@@ -16,8 +16,10 @@ export let verifyLogIn=createAsyncThunk(
         if(response.data?.message==="decode successfully"||response.data?.Login===true){
             dispatch(ShowLogInButton())
         }
-return response.data
+return {message:response.data,
+    UserRole:response.data.UserRole
     }    
+}
     catch(error){
         console.log("internal error ina  check login thucnk bro ",error)
         return rejectWithValue(error.response?.data?.message);
